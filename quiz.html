@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASESMEN SD 2 ADI JAYA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="questions.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <style>
+        /* === VARIABEL CSS === */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --danger-gradient: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            --card-gradient: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            --shadow-light: 0 8px 25px rgba(0,0,0,0.1);
+            --shadow-medium: 0 10px 30px rgba(0,0,0,0.15);
+            --shadow-heavy: 0 15px 35px rgba(0,0,0,0.2);
+            --transition-fast: all 0.3s ease;
+            --transition-medium: all 0.5s ease;
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+        }
+
+        /* === RESET & BASE === */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === HEADER === */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary-gradient);
+            padding: 20px 25px;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+            gap: 15px;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0.15);
+            transform: translateX(-100%);
+            transition: var(--transition-medium);
+        }
+        .header:hover::before { transform: translateX(100%); }
+
+        .question-number {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.25);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        #timer {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* === QUIZ LAYOUT === */
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .question-panel, .answer-panel {
+            background: var(--card-gradient);
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-light);
+            min-width: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-panel {
+            flex: 1 1 60%;
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .answer-panel {
+            flex: 1 1 35%;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        @keyframes fadeInLeft { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+        @keyframes fadeInRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+
+        .question-text {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* === ANSWER BUTTONS === */
+        .answer-panel h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            color: #4a5568;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .answer-panel h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .answer-button {
+            display: block;
+            width: 100%;
+            padding: 18px 20px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border: 2px solid transparent;
+            border-radius: var(--border-radius);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #495057;
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: var(--transition-fast);
+        }
+
+        .answer-button span:first-child {
+            font-weight: 700;
+            margin-right: 12px;
+            color: #667eea;
+        }
+
+        .answer-button:hover {
+            background: var(--secondary-gradient);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .answer-button:hover span:first-child { color: white; }
+        .answer-button:focus {
+            outline: 3px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        /* === NAVIGATION === */
+        .navigation-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .nav-button {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            box-shadow: var(--shadow-light);
+            min-width: 180px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-fast);
+        }
+
+        .nav-button::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%,-50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .nav-button:hover::after { width: 300px; height: 300px; }
+        .nav-button:hover { transform: translateY(-3px); box-shadow: var(--shadow-medium); }
+
+        .nav-button-prev { background: linear-gradient(135deg, #6a89cc 0%, #b8e994 100%); }
+        .nav-button-next { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+        /* === MODAL === */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content, .warning-content {
+            background: var(--card-gradient);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+            animation: modalSlideIn 0.4s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity:0; transform:translateY(-50px); }
+            to { opacity:1; transform:translateY(0); }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.5rem;
+            color: #667eea;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .close-button:hover { color: #764ba2; transform: rotate(90deg); }
+
+        #questionListGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        #questionListGrid button {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        #questionListGrid button:hover {
+            background: var(--secondary-gradient);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        #questionListGrid button.active {
+            background: var(--primary-gradient);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1024px) {
+            .quiz-container { flex-direction: column; }
+            .question-panel, .answer-panel { flex: 1 1 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; text-align: center; padding: 18px; }
+            .question-number { font-size: 1.6rem; }
+            #timer { font-size: 1.25rem; }
+            .question-text { font-size: 1.35rem; }
+            .answer-button { padding: 15px; font-size: 1.1rem; }
+            .nav-button { min-width: 160px; font-size: 1rem; }
+            .navigation-buttons { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .header, .question-panel, .answer-panel { padding: 20px 15px; }
+            .question-number { font-size: 1.4rem; }
+            #timer { font-size: 1.1rem; }
+            .nav-button { width: 100%; min-width: auto; }
+            .navigation-buttons { flex-direction: column; }
+            #questionListGrid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 10px;
+            }
+        }
+
+        /* === ANIMATION FEEDBACK === */
+        @keyframes correctAnswer { 50% { background: var(--success-gradient); } }
+        @keyframes wrongAnswer { 50% { background: var(--danger-gradient); } }
+        .answer-button.correct { animation: correctAnswer 0.8s ease; }
+        .answer-button.wrong { animation: wrongAnswer 0.8s ease; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="question-number">SOAL NOMOR <span id="currentQuestionNumber">1</span></div>
+            <div class="info-box">
+                <span id="timer">SISA WAKTU : 90:00</span>
+            </div>
+            <button id="showQuestionList" class="nav-button">DAFTAR SOAL</button>
+        </div>
+
+        <!-- Layout 2 Kolom -->
+        <div class="quiz-container">
+            <div class="question-panel">
+                <h2 class="question-text" id="questionText"></h2>
+                <div class="question-image-container">
+                    <img id="questionImage" src="" alt="Gambar Soal" style="display:none; max-width:100%; border-radius:12px; margin-top:20px;">
+                </div>
+            </div>
+
+            <div class="answer-panel">
+                <h3>PILIHAN JAWABAN</h3>
+                <button class="answer-button" data-choice="A"><span>A.</span> <span class="answer-text"></span></button>
+                <button class="answer-button" data-choice="B"><span>B.</span> <span class="answer-text"></span></button>
+                <button class="answer-button" data-choice="C"><span>C.</span> <span class="answer-text"></span></button>
+                <button class="answer-button" data-choice="D"><span>D.</span> <span class="answer-text"></span></button>
+            </div>
+        </div>
+
+        <!-- Navigasi -->
+        <div class="navigation-buttons">
+            <button id="prevBtn" class="nav-button nav-button-prev" style="display:none;">SOAL SEBELUMNYA</button>
+            <button id="nextBtn" class="nav-button nav-button-next">SOAL SELANJUTNYA</button>
+        </div>
+    </div>
+
+    <!-- Modal Daftar Soal -->
+    <div id="questionListModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">×</span>
+            <h2>Daftar Soal</h2>
+            <div id="questionListGrid"></div>
+        </div>
+    </div>
+
+    <!-- Modal Peringatan -->
+    <div id="warningModal" class="modal">
+        <div class="warning-content">
+            <h2 style="color:#e53e3e; margin-bottom:20px;">PERINGATAN</h2>
+            <div id="warningMessage" style="margin-bottom:20px; font-size:1.1rem;"></div>
+            <div id="unansweredList" style="margin-bottom:25px;"></div>
+            <button id="returnToQuizBtn" class="nav-button">KEMBALI KE SOAL</button>
+        </div>
+    </div>
+
+</body>
+</html>
